@@ -6,7 +6,7 @@
 services:  # Defines the services that make up the application
   backend:  # The Spring application service
     #Build Context: build: ./spring tells Docker to build an image using the Dockerfile located in the ./spring directory.
-    build: ./backend  # Builds the Docker image from the Dockerfile located in the './spring' directory
+    build: ./backend  # Builds the Docker image from the Dockerfile located in the './backend' directory
     #Ports: ports: - "8080:8080" maps port 8080 of the container to port 8080 on the host, allowing external access to the Spring application running inside the container.
     ports:
       - "8080:8080"  # Exposes port 8080 on the host and maps it to port 8080 in the container

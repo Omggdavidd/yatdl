@@ -4,13 +4,17 @@
   "scripts": {
     "build": "react-scripts build",
     "start": "react-scripts start",
-    "test": "react-scripts test --coverage --watchAll=false",
+    "test": "react-scripts test",
     "eject": "react-scripts eject",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
-    "@testing-library/react": "^12.1.2",
+    "@testing-library/jest-dom": "^5.17.0",
+    "@testing-library/react": "^12.1.5",
+    "@testing-library/user-event": "^14.6.1",
+    "@types/jest": "^30.0.0",
+    "@types/leaflet": "^1.9.9",
     "@types/node": "^14.14.41",
     "@types/react": "^17.0.5",
     "@types/react-dom": "^17.0.5",
@@ -19,13 +23,18 @@
     "eslint": "^9.36.0",
     "eslint-config-google": "^0.14.0",
     "eslint-plugin-jsdoc": "^60.5.0",
+    "react-leaflet": "^5.0.0",
     "react-scripts": "^5.0.1",
     "typescript": "^4.9.5",
     "typescript-eslint": "^8.46.0"
   },
   "dependencies": {
+    "leaflet": "^1.9.4",
+    "leaflet.markercluster": "^1.4.1",
     "react": "^17.0.2",
-    "react-dom": "^17.0.2"
+    "react-dom": "^17.0.2",
+    "echarts": "^5.4.0",
+    "echarts-for-react": "^3.0.2"
   },
   "browserslist": {
     "production": [

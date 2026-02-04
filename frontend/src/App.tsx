@@ -1,51 +1,29 @@
-import React from 'react';
-import AddNote from './components/AddNote';
-import NoteList from './components/NoteList';
-import Instructions from './components/Instructions';
-import DisplayDate from './components/DisplayDate';
-import StatusFilter from './components/StatusFilter';
-import SortOptions from './components/SortOptions';
+import React, { useState } from 'react';
+import './App.css';
+import Map from './Map';
+import ProvinceCountsChart from './ProvinceCountsChart';
 
 const App: React.FC = () => {
-  const [refresh, setRefresh] = React.useState(0);
-  const [statusFilter, setStatusFilter] = React.useState<number | 'all'>('all');
-  const [sortBy, setSortBy] = React.useState<string>('');
-  const [sortOrder, setSortOrder] = React.useState<string>('asc');
+  const [filter, setFilter] = useState<string>('All');
 
-
-  const handleNoteAdd = () => {
-    setRefresh((prev) => prev + 1);
-  };
-
-  const handleFilterChange = (filter: number | 'all') => {
-    setStatusFilter(filter);
-  };
-
-  const handleSortChange = (newSortBy: string, newOrder: string) => {
-    setSortBy(newSortBy);
-    setSortOrder(newOrder);
-  };
   return (
     <div className="App">
-      <Instructions />
-      <h1>TODO Notes Application</h1>
-      <AddNote onNoteAdd={handleNoteAdd} />
-      <DisplayDate />
-      <StatusFilter currentFilter={statusFilter} onFilterChange={handleFilterChange} />
-      <SortOptions sortBy={sortBy} order={sortOrder} onSortChange={handleSortChange} />
-      <NoteList refreshPrompt={refresh} statusFilter={statusFilter}
-        sortBy={sortBy} sortOrder={sortOrder} />
+      <h1>RFAE</h1>
+      <h2>Recreational Facility Access & Equity</h2>
+      <p>Across Canada, access to recreational facilities and sports varies severely by region. Some communities enjoy 
+        an abundance of arenas and gyms, while others have none within driving distance. Without a clear visualization, 
+        policymakers struggle to prioritize funding to fill the gaps. rfae provides an easy to use, map driven platform 
+        that makes inequities stand out. For policymakers - to justify infrastructure funding decisions. For community 
+        - to advocate for local facility investment. For researchers - to analyze the relationship between geography and 
+        community wellbeing in terms of activity and facilities. By turning complex national datasets into simple visuals, 
+        our brand supports data-driven equity in public recreation and sports planning.
+        </p>
+      <div className="map-container">
+        <Map filter={filter} setFilter={setFilter} />
+      </div>
+      <ProvinceCountsChart filter={filter} />
     </div>
   );
 };
-
-
-// const App: React.FC = () => {
-//   return (
-//     <div className="App">
-//       <h1>TODO Notes Application</h1>
-//     </div>
-//   );
-// };
 
 export default App;

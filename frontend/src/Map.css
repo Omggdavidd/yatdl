@@ -1,0 +1,60 @@
+.map {
+  height: 500px;
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+
+.legend-wrapper {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.25);
+  width: 200px;
+  overflow: hidden;
+  font-family: sans-serif;
+  margin-top: 0; 
+}
+
+.legend-toggle {
+  width: 100%;
+  background: #2c3e50;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  text-align: left;
+}
+
+.legend-container {
+  padding: 8px 10px; 
+  background-color: white; 
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 7px;
+  padding: 0; 
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.5);
+  margin-right: 8px;
+  flex-shrink: 0;
+}
+
+.legend-text {
+  font-size: 14px;
+  color: #333;
+}
+
+.custom-marker-dot {
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 5px rgba(0,0,0,0.5); 
+  box-sizing: border-box;
+}

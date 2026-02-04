@@ -1,33 +1,3 @@
-# ##  Start with a base image from Eclipse Temurin (a distribution of OpenJDK) with Alpine 
-# FROM eclipse-temurin:21-jammy as build
-# WORKDIR /workspace/app
-
-
-# ## Copy neccessary files for building the java project
-# COPY gradlew .
-# RUN chmod +x ./gradlew
-# COPY gradle/wrapper/gradle-wrapper.properties ./gradle/wrapper/gradle-wrapper.properties
-# COPY gradle/wrapper/gradle-wrapper.jar ./gradle/wrapper/gradle-wrapper.jar
-
-# COPY build.gradle .
-
-# COPY src src
-
-# ## Ensure the Gradle Wrapper script is executable
-# RUN chmod +x ./gradlew
-
-# ## Use Gradle to build the application using the RUN stanza
-# RUN ./gradlew build
-
-# ## need to add a command to run the app here
-# CMD ["bash", "-c", "java -jar build/libs/notes-app-1.0.jar & tail -f /dev/null"]
-# # this command is useful for debugging because it lets you kill and restart the java process without killing the container
-
-
-
-
-#### Updated - fixed Gradle re-download issue ####
-
 # backend/Dockerfile
 # syntax=docker/dockerfile:1.6
 
@@ -41,6 +11,9 @@ WORKDIR /app
 COPY gradle/wrapper/ gradle/wrapper/
 COPY gradlew gradlew.bat ./
 COPY build.gradle ./
+## Normalize line endings (remove CR) and ensure the Gradle wrapper script is executable
+# This addresses Windows line-ending / execute-bit issues that cause "./gradlew: not found"
+RUN sed -i 's/\r$//' ./gradlew && chmod +x ./gradlew
 RUN --mount=type=cache,target=/home/gradle/.gradle ./gradlew --no-daemon --version
 
 # Copy source
@@ -67,7 +40,7 @@ FROM eclipse-temurin:17-jre-jammy
 WORKDIR /app
 
 # Copy only the jar file - no test reports in production
-COPY --from=build /app/build/libs/notes-app-1.0.jar app.jar
+COPY --from=build /app/build/libs/rfae-app-1.0.jar app.jar
 
 EXPOSE 8080
 ENTRYPOINT ["java","-jar","/app/app.jar"]
